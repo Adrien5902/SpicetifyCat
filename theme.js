@@ -13,9 +13,17 @@ const ICONS = {
 };
 
 const DEFAULT_THEME = "Purple";
+// Sub-themes that have a background.png / liked_songs.png in themes/
+const SUB_THEMES = ["Purple", "Summer_Sky", "NyanCat", "Stray", "Love_is_War"];
 function getTheme() {
-    // If no color_scheme is set it should return "" which evaluates to false in JS
-    return Spicetify?.Config?.color_scheme || DEFAULT_THEME;
+    // Fall back to the default when color_scheme is unset or isn't one of
+    // this theme's sub-themes (e.g. "catppuccin-mocha"), otherwise the
+    // background URL 404s and no image is shown.
+    const scheme = Spicetify?.Config?.color_scheme;
+    const match = SUB_THEMES.find(
+        (t) => t.toLowerCase() === String(scheme || "").toLowerCase(),
+    );
+    return match || DEFAULT_THEME;
 }
 
 const likedSongsImageSelectors = [
