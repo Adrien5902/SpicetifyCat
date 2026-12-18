@@ -246,3 +246,57 @@
 ) {
     outline: none !important;
 }
+
+/* --------------------------------------------- */
+/* Top bar: remove the black header/scroll strip */
+/* --------------------------------------------- */
+
+.main-topBar-background,
+.main-topBar-overlay {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Frosted glass instead of black so text stays readable when scrolled */
+.main-topBar-container.main-topBar-withBackgroundBlur .main-topBar-background,
+.main-topBar-background {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.Root__globalNav,
+.global-nav,
+#global-nav-bar {
+    background-color: transparent !important;
+}
+
+/* ------------------------------------------------------- */
+/* Home page header gradient (black block behind the chips  */
+/* and shortcut grid). Class names are from Spotify 1.3.12; */
+/* they are obfuscated and may change on Spotify updates.   */
+/* ------------------------------------------------------- */
+
+.h1AjDPMDbQn9UTUl6owY,
+.JAqFwQzhVsvnypqQ62UZ::after,
+[data-testid="home-page"] > div:first-child:not(.contentSpacing) {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* ------------------------------------------------- */
+/* Right sidebar (Now Playing view): black glass     */
+/* ------------------------------------------------- */
+
+/* Everything inside the panel that paints the solid #121212 base color
+   becomes see-through; works regardless of Spotify's obfuscated classes. */
+#Desktop_PanelContainer_Id,
+#Desktop_PanelContainer_Id * {
+    --background-base: transparent !important;
+}
+
+#Desktop_PanelContainer_Id {
+    background-color: rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
